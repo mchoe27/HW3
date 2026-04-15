@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Crime Budget Machine</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ================================================================
+     INTRO OVERLAY  (hidden after user clicks through)
+     ================================================================ -->
+<div id="intro" role="dialog" aria-modal="true" aria-label="Introduction">
+  <div class="intro-inner">
+
+    <!-- Step 1: Title & concept -->
+    <div class="intro-step active" id="step-1">
+      <p class="intro-eyebrow">A Conceptual Simulation &nbsp;·&nbsp; After Adolphe Quetelet (1796–1874)</p>
+      <h2>The <span class="red">Crime</span> Budget Machine</h2>
+      <p>
+        In 1835, the Belgian statistician Adolphe Quetelet made a disturbing discovery.
+        He had expected individual behavior — crime, suicide, marriage — to vary unpredictably
+        from year to year. Instead, the numbers barely moved.
+      </p>
+      <p>
+        Not just the totals. The types of crimes. The weapons used. The age of offenders.
+        Year after year, society seemed to produce the same outcomes, as if working from a fixed ledger.
+      </p>
+      <div class="intro-quote">
+        "Society prepares the crime and the guilty is only the instrument by which it is executed."
+        <br/>— Adolphe Quetelet
+      </div>
+      <p>
+        He called it the <em>budget of crime</em>. This simulation lets you feel what that means.
+      </p>
+    </div>
+
+    <!-- Step 2: The question -->
+    <div class="intro-step" id="step-2">
+      <p class="intro-eyebrow">The Question</p>
+      <h2>If the aggregate is predictable, what remains of individual choice?</h2>
+      <p>
+        Each year in this simulation, a population of individuals either commits a crime or does not.
+        Every person acts independently — and yet, across thousands of people, the total
+        stays remarkably close to the same number, year after year.
+      </p>
+      <p>
+        Is this an accident of mathematics? Or does it suggest something more unsettling:
+        that the individual is, in some sense, determined by the social whole?
+      </p>
+      <hr class="intro-divider"/>
+      <p>
+        The simulation lets you explore both sides. You control the population size,
+        the probability of crime, and the number of years — then watch what emerges.
+      </p>
+    </div>
+
+    <!-- Step 3: The two modes -->
+    <div class="intro-step" id="step-3">
+      <p class="intro-eyebrow">Two Modes of Reality</p>
+      <h2>Choose how the world works.</h2>
+      <div class="intro-modes">
+        <div class="intro-mode-card free">
+          <h4>Free Will Mode</h4>
+          <p>Each person independently decides based on their probability. No coordination.
+             The aggregate pattern emerges naturally from randomness — a product of the Law of Large Numbers.</p>
+        </div>
+        <div class="intro-mode-card det">
+          <h4>Social Determinism Mode</h4>
+          <p>The system enforces a target crime count each year, overriding individual outcomes
+             as needed. Quetelet's metaphor becomes literal: the budget is filled, whoever the instrument.</p>
+        </div>
+      </div>
+      <p>
+        In Determinism Mode, overridden individuals are marked in amber on the population grid —
+        a small bureaucratic notation for lives reassigned.
+      </p>
+      <div class="intro-legend">
+        <div class="intro-legend-item"><div class="dot innocent"></div> No crime committed</div>
+        <div class="intro-legend-item"><div class="dot crime"></div> Crime committed (free choice)</div>
+        <div class="intro-legend-item"><div class="dot override"></div> Outcome overridden by the system</div>
+      </div>
+    </div>
+
+    <!-- Step 4: How to use -->
+    <div class="intro-step" id="step-4">
+      <p class="intro-eyebrow">How to Use It</p>
+      <h2>Press play. Adjust the dials. Watch the pattern hold.</h2>
+      <p>
+        Use the controls on the left to set the population size, crime probability, and
+        how many years to simulate. Then press <strong>Play</strong> to run the simulation,
+        or <strong>Step</strong> to advance one year at a time.
+      </p>
+      <p>
+        The chart at the bottom records every year. The dashed line is what the math predicts.
+        Watch how close the red line stays — and what it costs, in Determinism Mode,
+        to keep it there.
+      </p>
+      <hr class="intro-divider"/>
+      <p style="font-size:13px; color: var(--text-dim);">
+        A reflection section at the bottom of the page provides historical context on
+        Quetelet's work and the philosophical questions it raised.
+      </p>
+    </div>
+
+    <!-- Navigation -->
+    <div class="intro-nav">
+      <button class="intro-btn-back hidden" id="intro-back">← Back</button>
+      <div class="intro-dots">
+        <div class="intro-dot on"  id="idot-1"></div>
+        <div class="intro-dot"     id="idot-2"></div>
+        <div class="intro-dot"     id="idot-3"></div>
+        <div class="intro-dot"     id="idot-4"></div>
+      </div>
+      <button class="intro-btn" id="intro-next">Next →</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================================================================
+     APP  (revealed after intro is dismissed)
+     ================================================================ -->
+<div id="app">
+
+<!-- ================================================================
+     HEADER
+     ================================================================ -->
+<header>
+  <p class="eyebrow">A Conceptual Simulation &nbsp;·&nbsp; After Adolphe Quetelet (1796–1874)</p>
+  <h1>The <span class="red">Crime</span> Budget Machine</h1>
+  <p class="subtitle">
+    In 1835, the Belgian statistician Adolphe Quetelet observed that crimes, suicides, and marriages
+    recurred with startling regularity, year after year, as if society itself were budgeted.
+    This simulation asks: if the aggregate is predictable, what remains of individual choice?
+  </p>
+</header>
+
+<!-- Mode toggle -->
+<div class="mode-bar">
+  <div class="mode-toggle">
+    <button class="mode-btn on-free" id="btn-free">Free Will Mode</button>
+    <button class="mode-btn"         id="btn-det" >Social Determinism Mode</button>
+  </div>
+</div>
+
+<!-- ================================================================
+     MAIN
+     ================================================================ -->
+<div class="main">
+
+  <!-- Controls -->
+  <aside class="controls">
+    <div class="panel-head">Parameters</div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label">
+        <span class="ctrl-name">Population
+          <span class="info">i<span class="tip">How many individuals are simulated each year. Larger populations produce more stable aggregates — the Law of Large Numbers at work.</span></span>
+        </span>
+        <span class="ctrl-val" id="v-pop">300</span>
+      </div>
+      <input type="range" id="s-pop" min="50" max="2000" step="50" value="300" />
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label">
+        <span class="ctrl-name">Crime Probability
+          <span class="info">i<span class="tip">The per-person annual probability of committing a crime. Also sets the yearly target — expected crimes = population × probability.</span></span>
+        </span>
+        <span class="ctrl-val" id="v-prob">15%</span>
+      </div>
+      <input type="range" id="s-prob" min="1" max="50" step="1" value="15" />
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label">
+        <span class="ctrl-name">Years to Simulate
+          <span class="info">i<span class="tip">How many years the simulation runs before stopping. A longer run makes aggregate trends more visible on the chart.</span></span>
+        </span>
+        <span class="ctrl-val" id="v-years">60</span>
+      </div>
+      <input type="range" id="s-years" min="20" max="200" step="10" value="60" />
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label">
+        <span class="ctrl-name">Noise Level
+          <span class="info">i<span class="tip">Controls how much random variance is allowed. In Free Will Mode this affects individual spread; in Determinism Mode it sets how much the target itself can drift year to year.</span></span>
+        </span>
+        <span class="ctrl-val" id="v-noise">30%</span>
+      </div>
+      <input type="range" id="s-noise" min="0" max="100" step="5" value="30" />
+    </div>
+
+    <div class="ctrl-group" id="stab-group">
+      <div class="ctrl-label">
+        <span class="ctrl-name">Stability Strength
+          <span class="info flip">i<span class="tip">How tightly the system enforces the crime target in Determinism Mode. At 100%, the exact target is always met. Lower values allow more deviation — and fewer overrides.</span></span>
+        </span>
+        <span class="ctrl-val" id="v-stab">85%</span>
+      </div>
+      <input type="range" id="s-stab" min="0" max="100" step="5" value="85" />
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label">
+        <span class="ctrl-name">Simulation Speed
+          <span class="info flip">i<span class="tip">How fast the simulation advances — from Slow (one year every 1.6s) to Rapid (one year every 55ms). Adjustable while the simulation is running.</span></span>
+        </span>
+        <span class="ctrl-val" id="v-speed">Normal</span>
+      </div>
+      <input type="range" id="s-speed" min="1" max="5" step="1" value="3" />
+    </div>
+
+    <div class="btn-row">
+      <button class="cbtn wide" id="btn-play">▶ Play</button>
+      <button class="cbtn" id="btn-step">Step →</button>
+      <button class="cbtn" id="btn-reset">Reset</button>
+      <button class="cbtn" id="btn-rand">Randomize</button>
+    </div>
+
+    <div class="mode-desc">
+      <p id="mode-desc-text">
+        Each person independently decides based on probability.
+        The aggregate pattern emerges from collective randomness.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Visualization -->
+  <section class="vis">
+
+    <!-- Live sentence -->
+    <div class="live-line" id="live-line">
+      <p id="sentence">
+        The simulation awaits. Each individual holds a probability. The aggregate is yet unknown.
+      </p>
+    </div>
+
+    <!-- Grid + Stats row -->
+    <div class="vis-row">
+
+      <!-- Population grid -->
+      <div class="card">
+        <div class="sec-label">Population &nbsp;·&nbsp; Year <span id="lbl-year">0</span></div>
+        <canvas id="grid-canvas" height="220"></canvas>
+        <div class="ov-notice" id="ov-notice">
+          <p id="ov-text">System override active — 0 outcomes adjusted this year</p>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="card">
+        <div class="sec-label">Statistics</div>
+
+        <div class="stat">
+          <div class="stat-name">Year</div>
+          <div class="stat-val" id="st-year">—</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-name">Crimes This Year</div>
+          <div class="stat-val red" id="st-crimes">—</div>
+          <div class="stat-sub" id="st-target">target: —</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-name">Running Avg.</div>
+          <div class="stat-val" id="st-avg">—</div>
+          <div class="stat-sub">per year</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-name">Std. Deviation</div>
+          <div class="stat-val" id="st-std">—</div>
+          <div class="stat-sub">volatility measure</div>
+        </div>
+
+        <div class="stat" id="st-ov-row" style="display:none">
+          <div class="stat-name">Overridden</div>
+          <div class="stat-val amber" id="st-ov">—</div>
+          <div class="stat-sub">outcomes adjusted</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Time series chart -->
+    <div class="card">
+      <div class="sec-label">Crime Count Over Time</div>
+      <canvas id="chart-canvas" height="180"></canvas>
+      <div class="legend">
+        <div class="legend-item">
+          <svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="#993030" stroke-width="2.5"/></svg>
+          <span>Actual crimes/year</span>
+        </div>
+        <div class="legend-item">
+          <svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="#2e4a7a" stroke-width="1.5" stroke-dasharray="4,4"/></svg>
+          <span>Expected target</span>
+        </div>
+        <div class="legend-item">
+          <svg width="26" height="8"><rect x="0" y="1" width="26" height="6" fill="rgba(46,74,122,0.18)"/></svg>
+          <span>±1σ confidence band</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div><!-- .main -->
+
+<!-- ================================================================
+     REFLECTION
+     ================================================================ -->
+<div class="reflection-wrap">
+  <details class="about">
+    <summary>What This Artifact Is Exploring</summary>
+    <div class="about-body">
+
+      <div class="about-block">
+        <h3>Quetelet and the Average Man</h3>
+        <p>
+          Adolphe Quetelet (1796–1874) was a Belgian astronomer who applied the mathematics
+          of celestial mechanics to human society. In his landmark 1835 work
+          <em>Sur l'homme et le développement de ses facultés</em>, he argued that
+          social phenomena exhibit remarkable regularities at the aggregate level,
+          even when individual behavior appears random.
+        </p>
+        <div class="pull-quote">
+          "Society prepares the crime and the guilty is only the instrument by which it is executed."
+          <br/>— Adolphe Quetelet
+        </div>
+        <p>
+          Quetelet coined the concept of the <em>homme moyen</em> (average man) — a statistical
+          abstraction representing the center of a population's distribution. Individuals deviate
+          from this average, but the average itself remained eerily stable across years,
+          as if governed by natural law.
+        </p>
+      </div>
+
+      <div class="about-block">
+        <h3>The Budget of Crime</h3>
+        <p>
+          Among the most striking regularities Quetelet observed was in criminal statistics.
+          Year after year, not only did crime counts remain roughly constant, but so did
+          the types of crimes committed, the weapons used, and the age distribution of offenders.
+        </p>
+        <p>
+          He called this the "budget of crime" — a term that carries chilling implications.
+          If crime is as predictable as a budget line-item, individual decisions seem less like
+          free moral choices and more like slots waiting to be filled by whoever happens to
+          occupy the right position in the social order.
+        </p>
+        <div class="pull-quote">
+          "The more one examines the moral and social world, the more one is convinced that it
+          follows laws just as regular as those governing the physical world."
+          <br/>— Adolphe Quetelet
+        </div>
+      </div>
+
+      <div class="about-block">
+        <h3>Free Will vs. Statistical Fate</h3>
+        <p>
+          Quetelet's findings provoked immediate controversy. If crime, suicide, and marriage
+          follow stable statistical patterns, what happens to moral responsibility? The regularity
+          seemed to imply that social conditions — poverty, education, urbanization — were the
+          true causes of crime, not individual failing.
+        </p>
+        <p>
+          This simulation makes that tension visible. In <strong>Free Will Mode</strong>,
+          each person independently decides based on probability. Randomness is real, but the
+          Law of Large Numbers produces aggregate stability. In <strong>Social Determinism Mode</strong>,
+          the system actively enforces the budget by overriding individual outcomes — making
+          visible what Quetelet's statistics merely implied.
+        </p>
+      </div>
+
+      <div class="about-block">
+        <h3>What This Simulation Is Not</h3>
+        <p>
+          This is a conceptual artifact, not a predictive model. It does not endorse the
+          idea that crime is inevitable or that social policy is futile.
+        </p>
+        <p>
+          The "Social Determinism Mode" is deliberately unsettling: it literalizes the metaphor
+          of a crime budget by having the system override individual outcomes. This is not how
+          societies actually work. But it dramatizes the logical extreme of Quetelet's statistical
+          thinking — and asks whether the difference between natural emergence and bureaucratic
+          enforcement is as clear as we might hope.
+        </p>
+        <p>
+          The goal is not resolution. It is discomfort.
+        </p>
+      </div>
+
+    </div>
+  </details>
+</div>
+
+</div><!-- /#app -->
+
+<script src="script.js"></script>
+</body>
+</html>
